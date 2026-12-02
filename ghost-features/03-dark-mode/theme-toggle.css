@@ -1,0 +1,140 @@
+/* 2. Top-Right Header Dark Mode Toggle Button */
+.theme-toggle-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.04);
+  color: #15171a;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  line-height: 1;
+  transition: all 0.2s ease;
+  user-select: none;
+  flex-shrink: 0;
+}
+.theme-toggle-btn:hover {
+  background: rgba(0, 0, 0, 0.09);
+  transform: scale(1.06);
+}
+.theme-toggle-mobile {
+  display: none;
+}
+@media (max-width: 767px) {
+  .theme-toggle-mobile {
+    display: inline-flex;
+    margin-right: 10px;
+  }
+  .theme-toggle-desktop {
+    display: none;
+  }
+}
+.theme-toggle-btn.is-floating-top-right {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 9999;
+}
+html.dark-mode .theme-toggle-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffd700;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+html.dark-mode .theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Complete Dark Mode Overrides (Homepage, Header, Posts, Footer) */
+html.dark-mode,
+html.dark-mode body,
+html.dark-mode .viewport,
+html.dark-mode .site-content,
+html.dark-mode #site-main,
+html.dark-mode .kendi-home {
+  background-color: #111315 !important;
+  color: #f1f3f5 !important;
+  --kendi-logo-stroke: #111315;
+}
+html.dark-mode body #gh-head.gh-head,
+html.dark-mode body.has-cover #gh-head.gh-head,
+html.dark-mode body.home-template #gh-head.gh-head {
+  background-color: #111315 !important;
+  color: #f1f3f5 !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+html.dark-mode body #gh-head .gh-head-logo,
+html.dark-mode body.home-template #gh-head:not(.is-header-hidden) .gh-head-logo,
+html.dark-mode body.has-cover #gh-head .gh-head-logo {
+  color: #ffffff !important;
+}
+html.dark-mode body #gh-head .gh-head-menu a,
+html.dark-mode body #gh-head .gh-head-link,
+html.dark-mode body #gh-head .gh-icon-btn,
+html.dark-mode body.has-cover #gh-head .gh-head-menu a,
+html.dark-mode body.has-cover #gh-head .gh-icon-btn {
+  color: #f1f3f5 !important;
+}
+html.dark-mode body #gh-head .gh-burger::before,
+html.dark-mode body #gh-head .gh-burger::after,
+html.dark-mode body.has-cover #gh-head .gh-burger::before,
+html.dark-mode body.has-cover #gh-head .gh-burger::after {
+  background-color: #f1f3f5 !important;
+}
+html.dark-mode body #gh-head .gh-head-button,
+html.dark-mode body.has-cover #gh-head .gh-head-button {
+  background: #ffffff !important;
+  color: #111315 !important;
+}
+html.dark-mode .gh-head-menu .gh-dropdown {
+  background-color: #1a1d21 !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+html.dark-mode .gh-head-menu .gh-dropdown li a {
+  color: #f1f3f5 !important;
+}
+html.dark-mode .kendi-hero-title,
+html.dark-mode .kendi-mini-title,
+html.dark-mode .article-title,
+html.dark-mode .post-card-title {
+  color: #ffffff !important;
+}
+html.dark-mode .kendi-hero-eyebrow,
+html.dark-mode .kendi-hero-desc,
+html.dark-mode .kendi-mini-meta {
+  color: #9ca3af !important;
+}
+html.dark-mode .kendi-subscribe-form {
+  background: #1a1d21 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+html.dark-mode .kendi-subscribe-input {
+  color: #ffffff !important;
+}
+html.dark-mode .kendi-subscribe-input::placeholder {
+  color: #9ca3af !important;
+}
+html.dark-mode .kendi-subscribe-btn {
+  background: #ffffff !important;
+  color: #111315 !important;
+}
+html.dark-mode .kendi-mini-card {
+  background: #1a1d21 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+html.dark-mode .kendi-featured-badge {
+  background: rgba(17, 19, 21, 0.85) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+html.dark-mode .gh-content,
+html.dark-mode .article-excerpt,
+html.dark-mode .post-card-excerpt {
+  color: #d6dae0 !important;
+}
+html.dark-mode .site-footer {
+  background-color: #0c0d0f !important;
+  color: #a0a6ad !important;
+}

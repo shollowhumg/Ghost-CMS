@@ -1,0 +1,11 @@
+/* 1. Reading Progress Bar */
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: var(--ghost-accent-color, #ff1a75);
+  width: 0%;
+  z-index: 99999;
+  transition: width 0.1s ease-out;
+}

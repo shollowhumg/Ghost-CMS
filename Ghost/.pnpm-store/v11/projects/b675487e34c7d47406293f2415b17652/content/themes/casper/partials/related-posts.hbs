@@ -1,0 +1,62 @@
+{{!-- Related Posts Section (Matches primary_tag, falls back to recent posts) --}}
+{{#if primary_tag}}
+    {{#get "posts" filter="tags:[{{primary_tag.slug}}]+id:-{{id}}" limit="3" include="tags,authors" as |related_posts|}}
+        {{#if related_posts}}
+        <aside class="kendi-related-section outer" aria-labelledby="related-heading">
+            <div class="inner kendi-related-inner">
+                <div class="kendi-section-header">
+                    <div class="kendi-section-title-wrap">
+                        <span class="kendi-section-badge">✨ Cùng chủ đề {{../primary_tag.name}}</span>
+                        <h2 id="related-heading" class="kendi-section-title">Bài viết liên quan</h2>
+                    </div>
+                </div>
+                <div class="kendi-related-grid">
+                    {{#foreach related_posts}}
+                        {{> "related-post-card"}}
+                    {{/foreach}}
+                </div>
+            </div>
+        </aside>
+        {{else}}
+            {{#get "posts" filter="id:-{{../id}}" limit="3" include="tags,authors" as |fallback_posts|}}
+            {{#if fallback_posts}}
+            <aside class="kendi-related-section outer" aria-labelledby="related-heading">
+                <div class="inner kendi-related-inner">
+                    <div class="kendi-section-header">
+                        <div class="kendi-section-title-wrap">
+                            <span class="kendi-section-badge">📚 Đọc tiếp</span>
+                            <h2 id="related-heading" class="kendi-section-title">Bài viết liên quan</h2>
+                        </div>
+                    </div>
+                    <div class="kendi-related-grid">
+                        {{#foreach fallback_posts}}
+                            {{> "related-post-card"}}
+                        {{/foreach}}
+                    </div>
+                </div>
+            </aside>
+            {{/if}}
+            {{/get}}
+        {{/if}}
+    {{/get}}
+{{else}}
+    {{#get "posts" filter="id:-{{id}}" limit="3" include="tags,authors" as |fallback_posts|}}
+    {{#if fallback_posts}}
+    <aside class="kendi-related-section outer" aria-labelledby="related-heading">
+        <div class="inner kendi-related-inner">
+            <div class="kendi-section-header">
+                <div class="kendi-section-title-wrap">
+                    <span class="kendi-section-badge">📚 Đọc tiếp</span>
+                    <h2 id="related-heading" class="kendi-section-title">Bài viết liên quan</h2>
+                </div>
+            </div>
+            <div class="kendi-related-grid">
+                {{#foreach fallback_posts}}
+                    {{> "related-post-card"}}
+                {{/foreach}}
+            </div>
+        </div>
+    </aside>
+    {{/if}}
+    {{/get}}
+{{/if}}

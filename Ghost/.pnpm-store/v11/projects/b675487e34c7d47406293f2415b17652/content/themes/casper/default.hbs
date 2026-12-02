@@ -16,6 +16,7 @@
     {{!-- Theme assets - use the {asset} helper to reference styles & scripts,
     this will take care of caching and cache-busting automatically --}}
     <link rel="stylesheet" type="text/css" href="{{asset "built/screen.css"}}" />
+    <link rel="stylesheet" type="text/css" href="{{asset "css/custom.css"}}" />
 
     {{!-- This tag outputs all your advanced SEO meta, structured data, and other important settings,
     it should always be the last tag before the closing head tag --}}
@@ -32,7 +33,14 @@
                     {{#if @site.logo}}
                         <img src="{{@site.logo}}" alt="{{@site.title}}">
                     {{else}}
-                        {{@site.title}}
+                        <span class="kendi-logo-mark" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="24" height="24" rx="6" fill="currentColor"/>
+                                <path d="M7.5 6.5V17.5M7.5 12L12.5 6.5M10.5 12L16.5 17.5" stroke="var(--kendi-logo-stroke, #ffffff)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="15.5" cy="8.5" r="1.7" fill="var(--kendi-logo-stroke, #ffffff)"/>
+                            </svg>
+                        </span>
+                        <span class="kendi-logo-text">{{@site.title}}</span>
                     {{/if}}
                 </a>
                 <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search>{{> "icons/search"}}</button>
@@ -41,33 +49,17 @@
 
             <nav class="gh-head-menu">
                 {{navigation}}
-                {{#unless @site.members_enabled}}
-                    {{#match @custom.navigation_layout "Stacked"}}
-                        <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search>{{> "icons/search"}}</button>
-                    {{/match}}
-                {{/unless}}
             </nav>
 
             <div class="gh-head-actions">
-                {{#unless @site.members_enabled}}
-                    {{^match @custom.navigation_layout "Stacked"}}
-                        <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search>{{> "icons/search"}}</button>
-                    {{/match}}
-                {{else}}
-                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search>{{> "icons/search"}}</button>
-                    <div class="gh-head-members">
-                        {{#unless @member}}
-                            {{#unless @site.members_invite_only}}
-                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a>
-                                <a class="gh-head-button" href="#/portal/signup" data-portal="signup">{{t "Subscribe"}}</a>
-                            {{else}}
-                                <a class="gh-head-button" href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a>
-                            {{/unless}}
-                        {{else}}
-                            <a class="gh-head-button" href="#/portal/account" data-portal="account">{{t "Account"}}</a>
-                        {{/unless}}
-                    </div>
-                {{/unless}}
+                <button class="gh-search gh-icon-btn kendi-search-pill" aria-label="Tìm kiếm bài viết" data-ghost-search>
+                    {{> "icons/search"}}
+                    <span class="kendi-search-label">Tìm kiếm</span>
+                </button>
+                <a class="gh-head-link" href="/analytics/" style="font-weight:600;white-space:nowrap;">📊 Analytics</a>
+                <div class="gh-head-members">
+                    <a class="gh-head-button" href="{{@site.url}}/#newsletter">Contact us &rarr;</a>
+                </div>
             </div>
         </div>
     </header>
@@ -108,10 +100,18 @@
 {{/is}}
 
 {{!-- Scripts - handle responsive videos, infinite scroll, floating headers, and galleries --}}
-<script src="{{asset "built/casper.js"}}" defer></script>
+<script defer src="{{asset 'js/analytics.js'}}"></script>
 
 {{!-- Ghost outputs required functional scripts with this tag - it should always be the last thing before the closing body tag --}}
 {{ghost_foot}}
+
+<script src="{{asset 'js/theme-toggle.js'}}"></script>
+<script src="{{asset 'js/toc.js'}}"></script>
+<script src="{{asset 'js/view-count.js'}}"></script>
+<script src="{{asset 'js/trending-posts.js'}}"></script>
+<script src="{{asset 'js/seo-checklist.js'}}"></script>
+<script src="{{asset 'js/custom-comments.js'}}"></script>
+<script src="{{asset 'js/tawk-to.js'}}"></script>
 
 </body>
 </html>

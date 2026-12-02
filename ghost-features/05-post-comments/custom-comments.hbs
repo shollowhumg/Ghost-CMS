@@ -1,0 +1,42 @@
+{{!-- Custom Post Comments Section (LocalStorage-backed, zero external dependency) --}}
+<section
+    id="custom-comments-section"
+    class="article-comments gh-canvas custom-comments-wrap"
+    data-post-id="{{id}}"
+    data-post-title="{{title}}"
+>
+    <div class="custom-comments-header">
+        <h3 class="custom-comments-title">
+            💬 Bình luận bài viết <span id="custom-comments-count" class="custom-comments-count">(0)</span>
+        </h3>
+    </div>
+
+    <form id="custom-comment-form" class="custom-comment-form">
+        <div class="custom-comment-row">
+            <input
+                id="comment-author-input"
+                class="custom-comment-input"
+                type="text"
+                placeholder="Tên của bạn *"
+                maxlength="60"
+                required
+            />
+        </div>
+        <div class="custom-comment-row">
+            <textarea
+                id="comment-body-input"
+                class="custom-comment-textarea"
+                rows="3"
+                placeholder="Viết bình luận của bạn về bài viết này... *"
+                maxlength="1000"
+                required
+            ></textarea>
+        </div>
+        <div class="custom-comment-actions-bar">
+            <span class="custom-comment-hint">Hỗ trợ trả lời bình luận và lưu tự động theo bài viết.</span>
+            <button type="submit" class="custom-comment-submit">Gửi bình luận</button>
+        </div>
+    </form>
+
+    <div id="custom-comments-list" class="custom-comments-list"></div>
+</section>

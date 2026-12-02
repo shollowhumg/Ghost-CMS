@@ -1,51 +1,120 @@
 {{!< default}}
-{{!-- The tag above means: insert everything in this file
-into the {body} of the default.hbs template --}}
+{{!-- Editorial Homepage Layout (Kendi-inspired) --}}
 
-<div class="site-header-content outer{{#match @custom.header_style "Left aligned"}} left-aligned{{/match}}{{#unless @custom.show_publication_cover}}{{#match @custom.header_style "Hidden"}} no-content{{/match}}{{/unless}}">
+<main id="site-main" class="site-main outer kendi-home">
+<div class="inner kendi-inner">
 
-    {{#if @custom.show_publication_cover}}
-        {{#if @site.cover_image}}
-            {{!-- This is a responsive image, it loads different sizes depending on device
-            https://medium.freecodecamp.org/a-guide-to-responsive-images-with-ready-to-use-templates-c400bd65c433 --}}
-            <img class="site-header-cover"
-                srcset="{{img_url @site.cover_image size="s"}} 300w,
-                        {{img_url @site.cover_image size="m"}} 600w,
-                        {{img_url @site.cover_image size="l"}} 1000w,
-                        {{img_url @site.cover_image size="xl"}} 2000w"
-                sizes="100vw"
-                src="{{img_url @site.cover_image size="xl"}}"
-                alt="{{@site.title}}"
-                fetchpriority="high"
-                loading="eager"
-            />
-        {{/if}}
-    {{/if}}
-
-    {{#match @custom.header_style "!=" "Hidden"}}
-        <div class="site-header-inner inner">
-            {{#match @custom.navigation_layout "Logo on cover"}}
-                {{#if @site.logo}}
-                    <img class="site-logo" src="{{@site.logo}}" alt="{{@site.title}}">
-                {{else}}
-                    <h1 class="site-title">{{@site.title}}</h1>
-                {{/if}}
-            {{/match}}
-            {{#if @site.description}}
-                <p class="site-description">{{@site.description}}</p>
-            {{/if}}
+    {{!-- 1. Asymmetric 2-Column Hero Section --}}
+    <section class="kendi-hero">
+        <div class="kendi-hero-left">
+            <span class="kendi-hero-eyebrow">Welcome to {{@site.title}}</span>
+            <h1 class="kendi-hero-title">Where ideas<br>come to life</h1>
         </div>
-    {{/match}}
+        <div class="kendi-hero-right" id="newsletter">
+            <p class="kendi-hero-desc">
+                {{#if @site.description}}
+                    {{@site.description}} — From breaking news to cultural essays, we curate stories that explore the ideas and trends shaping our world.
+                {{else}}
+                    From breaking news to cultural essays, we curate stories that explore the ideas and trends shaping our world.
+                {{/if}}
+            </p>
+            <form class="kendi-subscribe-form" data-members-form="subscribe">
+                <input
+                    class="kendi-subscribe-input"
+                    data-members-email
+                    type="email"
+                    placeholder="Enter your email"
+                    aria-label="Email address"
+                    required
+                />
+                <button class="kendi-subscribe-btn" type="submit">
+                    <span class="button-content">Subscribe</span>
+                </button>
+                <div class="kendi-subscribe-feedback">
+                    <span class="message-success">Check your inbox and click the link to confirm your subscription.</span>
+                    <span class="message-error">Please enter a valid email address!</span>
+                </div>
+            </form>
+        </div>
+    </section>
 
-</div>
+    {{!-- 2. Featured Hero Post Card (First Post) --}}
+    {{#foreach posts limit="1"}}
+    <section class="kendi-featured-section">
+        <article class="kendi-featured-card {{post_class}}">
+            <a class="kendi-featured-link" href="{{url}}">
+                {{#if feature_image}}
+                    <img
+                        class="kendi-featured-img"
+                        srcset="{{img_url feature_image size="m"}} 600w,
+                                {{img_url feature_image size="l"}} 1000w,
+                                {{img_url feature_image size="xl"}} 2000w"
+                        sizes="(min-width: 1200px) 1200px, 94vw"
+                        src="{{img_url feature_image size="xl"}}"
+                        alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+                        loading="eager"
+                    />
+                {{else}}
+                    <div class="kendi-featured-fallback"></div>
+                {{/if}}
+                <div class="kendi-featured-overlay"></div>
 
-{{!-- The main content area --}}
-<main id="site-main" class="site-main outer">
-<div class="inner posts">
+                <span class="kendi-featured-badge">
+                    {{#if primary_tag}}{{primary_tag.name}}{{else}}Featured{{/if}}
+                </span>
 
-    <div class="post-feed">
-        {{#foreach posts}}
-            {{!-- The tag below includes the markup for each post - partials/post-card.hbs --}}
+                <div class="kendi-featured-content">
+                    <div class="kendi-featured-meta">
+                        <span>on <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMM DD, YYYY"}}</time></span>
+                        {{#primary_author}}
+                            <span class="kendi-meta-dot">&bull;</span>
+                            <span>by {{name}}</span>
+                        {{/primary_author}}
+                    </div>
+                    <h2 class="kendi-featured-title">{{title}}</h2>
+                </div>
+            </a>
+        </article>
+    </section>
+    {{/foreach}}
+
+    {{!-- 3. Three-Column Mini Horizontal Post Cards (Posts 2-4) --}}
+    <section class="kendi-mini-grid">
+        {{#foreach posts from="2" to="4"}}
+        <article class="kendi-mini-card {{post_class}}">
+            <a class="kendi-mini-link" href="{{url}}">
+                <div class="kendi-mini-thumb">
+                    {{#if feature_image}}
+                        <img
+                            src="{{img_url feature_image size="s"}}"
+                            alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+                            loading="lazy"
+                        />
+                    {{else}}
+                        <div class="kendi-mini-thumb-fallback"></div>
+                    {{/if}}
+                </div>
+                <div class="kendi-mini-body">
+                    <h3 class="kendi-mini-title">{{title}}</h3>
+                    <div class="kendi-mini-meta">
+                        <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMM DD, YYYY"}}</time>
+                        {{#primary_author}}
+                            <span class="kendi-meta-dot">&bull;</span>
+                            <span>{{name}}</span>
+                        {{/primary_author}}
+                    </div>
+                </div>
+            </a>
+        </article>
+        {{/foreach}}
+    </section>
+
+    {{!-- 4. Trending Posts Section --}}
+    {{> "trending-posts"}}
+
+    {{!-- 5. Remaining Posts Feed (Posts 5+) --}}
+    <div class="post-feed kendi-post-feed">
+        {{#foreach posts from="5"}}
             {{> "post-card"}}
         {{/foreach}}
     </div>

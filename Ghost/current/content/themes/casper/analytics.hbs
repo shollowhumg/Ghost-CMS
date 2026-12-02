@@ -1,0 +1,242 @@
+{{!< default}}
+
+{{#contentFor "styles"}}
+<link rel="stylesheet" type="text/css" href="{{asset "css/analytics-dashboard.css"}}" />
+{{/contentFor}}
+
+<link rel="stylesheet" type="text/css" href="{{asset "css/analytics-dashboard.css"}}" />
+
+<main id="site-main" class="site-main ra-page">
+    <div class="ra-shell">
+        {{!-- Left Navigation Sidebar --}}
+        <aside class="ra-sidebar" aria-label="Điều hướng Analytics">
+            <div class="ra-sidebar-brand">
+                <span class="ra-brand-icon">📊</span>
+                <div>
+                    <div class="ra-brand-title">Analytics</div>
+                    <div class="ra-brand-sub">Ghost CMS</div>
+                </div>
+            </div>
+
+            <nav class="ra-nav">
+                <a href="#ra-overview" class="ra-nav-item is-active" data-section="ra-overview">
+                    <span class="ra-nav-icon">📈</span>
+                    <span>Overview</span>
+                </a>
+                <a href="#ra-traffic" class="ra-nav-item" data-section="ra-traffic">
+                    <span class="ra-nav-icon">📉</span>
+                    <span>Traffic Chart</span>
+                </a>
+                <a href="#ra-popular" class="ra-nav-item" data-section="ra-popular">
+                    <span class="ra-nav-icon">🏆</span>
+                    <span>Popular Articles</span>
+                </a>
+                <a href="#ra-insights" class="ra-nav-item" data-section="ra-insights">
+                    <span class="ra-nav-icon">💡</span>
+                    <span>Reader Insights</span>
+                </a>
+                <a href="#ra-demo-controls" class="ra-nav-item" id="ra-nav-demo" data-section="ra-demo-controls">
+                    <span class="ra-nav-icon">🧪</span>
+                    <span>Demo Controls</span>
+                </a>
+            </nav>
+
+            <div class="ra-sidebar-footer">
+                <a href="{{@site.url}}" class="ra-back-link">
+                    <span>&larr;</span>
+                    <span>Về trang chủ Blog</span>
+                </a>
+            </div>
+        </aside>
+
+        {{!-- Main Dashboard Content --}}
+        <div class="ra-main">
+            {{!-- Dashboard Header --}}
+            <header class="ra-header">
+                <div class="ra-header-left">
+                    <div class="ra-title-row">
+                        <h1 class="ra-title">Reader Analytics</h1>
+                        <span id="ra-mode-badge" class="ra-mode-badge is-demo">
+                            <span class="ra-mode-dot"></span>
+                            <span id="ra-mode-badge-text">DEMO MODE</span>
+                        </span>
+                    </div>
+                    <p class="ra-subtitle">Reader engagement and traffic overview</p>
+                </div>
+
+                <div class="ra-header-controls">
+                    {{!-- Mode Switcher --}}
+                    <div class="ra-segmented" role="group" aria-label="Chế độ dữ liệu">
+                        <button type="button" class="ra-seg-btn is-active" id="ra-btn-mode-demo" data-mode="demo">
+                            Demo Mode
+                        </button>
+                        <button type="button" class="ra-seg-btn" id="ra-btn-mode-live" data-mode="live">
+                            Live Mode
+                        </button>
+                    </div>
+
+                    {{!-- Time Range Filter --}}
+                    <div class="ra-segmented" role="group" aria-label="Khoảng thời gian">
+                        <button type="button" class="ra-seg-btn" data-days="7">7 ngày</button>
+                        <button type="button" class="ra-seg-btn is-active" data-days="30">30 ngày</button>
+                        <button type="button" class="ra-seg-btn" data-days="90">90 ngày</button>
+                    </div>
+
+                    {{!-- Refresh Button --}}
+                    <button type="button" class="ra-refresh-btn" id="ra-refresh-btn" title="Làm mới dữ liệu">
+                        <span class="ra-refresh-icon">&#8635;</span>
+                        <span>Làm mới</span>
+                    </button>
+                </div>
+            </header>
+
+            {{!-- Toast / Status Banner --}}
+            <div id="ra-toast" class="ra-toast" role="status" aria-live="polite" hidden></div>
+
+            {{!-- Error Banner (when backend is unreachable or returns error) --}}
+            <div id="ra-error-banner" class="ra-error-banner" role="alert" hidden>
+                <div class="ra-error-content">
+                    <span class="ra-error-icon">⚠️</span>
+                    <div>
+                        <strong id="ra-error-title">Không thể kết nối Backend Analytics</strong>
+                        <p id="ra-error-message">Vui lòng kiểm tra server Node.js tại http://localhost:3000 và MySQL.</p>
+                    </div>
+                </div>
+                <button type="button" class="ra-btn-secondary" id="ra-retry-btn">Thử lại</button>
+            </div>
+
+            {{!-- Loading Indicator --}}
+            <div id="ra-loading-bar" class="ra-loading-bar" hidden>
+                <div class="ra-loading-progress"></div>
+            </div>
+
+            {{!-- 1. Overview Cards --}}
+            <section id="ra-overview" class="ra-cards-grid" aria-label="Tổng quan số liệu">
+                <article class="ra-card">
+                    <div class="ra-card-top">
+                        <span class="ra-card-label">Total Views</span>
+                        <span class="ra-card-icon is-blue">👁️</span>
+                    </div>
+                    <div class="ra-card-value" id="ra-total-views">--</div>
+                    <div class="ra-card-foot" id="ra-total-growth">Đang tải dữ liệu...</div>
+                </article>
+
+                <article class="ra-card">
+                    <div class="ra-card-top">
+                        <span class="ra-card-label">Today's Views</span>
+                        <span class="ra-card-icon is-green">⚡</span>
+                    </div>
+                    <div class="ra-card-value" id="ra-today-views">--</div>
+                    <div class="ra-card-foot" id="ra-today-compare">Đang tải dữ liệu...</div>
+                </article>
+
+                <article class="ra-card">
+                    <div class="ra-card-top">
+                        <span class="ra-card-label">Popular Article</span>
+                        <span class="ra-card-icon is-amber">🏆</span>
+                    </div>
+                    <div class="ra-card-value ra-card-value-sm" id="ra-top-post-title">--</div>
+                    <div class="ra-card-foot" id="ra-top-post-views">Đang tải dữ liệu...</div>
+                </article>
+
+                <article class="ra-card">
+                    <div class="ra-card-top">
+                        <span class="ra-card-label">Articles Viewed</span>
+                        <span class="ra-card-icon is-purple">📄</span>
+                    </div>
+                    <div class="ra-card-value" id="ra-active-posts">--</div>
+                    <div class="ra-card-foot" id="ra-active-posts-sub">Bài viết có lượt xem</div>
+                </article>
+            </section>
+
+            {{!-- 2. Demo Controls (Visible ONLY in Demo Mode) --}}
+            <section id="ra-demo-controls" class="ra-panel ra-demo-panel" aria-label="Điều khiển dữ liệu Demo">
+                <div class="ra-panel-header">
+                    <div>
+                        <h2 class="ra-panel-title">Demo Controls</h2>
+                        <p class="ra-panel-sub">Tạo lượt xem mô phỏng phân bổ vào các bài viết để quan sát thay đổi trực tiếp trên Dashboard</p>
+                    </div>
+                    <span class="ra-demo-tag">Chỉ hiển thị ở Demo Mode</span>
+                </div>
+
+                <div class="ra-demo-actions">
+                    <button type="button" class="ra-demo-btn is-primary" data-add-views="1">+1 View</button>
+                    <button type="button" class="ra-demo-btn is-primary" data-add-views="10">+10 Views</button>
+                    <button type="button" class="ra-demo-btn is-primary" data-add-views="50">+50 Views</button>
+                    <button type="button" class="ra-demo-btn is-danger" id="ra-reset-demo-btn">Reset Demo Data</button>
+                </div>
+            </section>
+
+            {{!-- 3. Traffic Overview Chart --}}
+            <section id="ra-traffic" class="ra-panel" aria-label="Biểu đồ lượt xem theo ngày">
+                <div class="ra-panel-header">
+                    <div>
+                        <h2 class="ra-panel-title">Traffic Overview</h2>
+                        <p class="ra-panel-sub" id="ra-chart-subtitle">Lượt xem theo ngày trong 30 ngày gần nhất</p>
+                    </div>
+                    <div class="ra-chart-legend-pill" id="ra-chart-trend-pill">--</div>
+                </div>
+
+                <div class="ra-chart-wrap" id="ra-chart-wrap">
+                    <canvas id="ra-traffic-chart"></canvas>
+                    <div id="ra-chart-empty" class="ra-empty-state" hidden>
+                        <span class="ra-empty-icon">📭</span>
+                        <p>Chưa có dữ liệu lượt xem trong khoảng thời gian này.</p>
+                    </div>
+                </div>
+            </section>
+
+            {{!-- 4. Bottom Grid: Popular Articles + Reader Insights --}}
+            <div class="ra-bottom-grid">
+                {{!-- Popular Articles --}}
+                <section id="ra-popular" class="ra-panel" aria-label="Bài viết phổ biến">
+                    <div class="ra-panel-header">
+                        <div>
+                            <h2 class="ra-panel-title">Popular Articles</h2>
+                            <p class="ra-panel-sub">Xếp hạng bài viết theo lượt xem giảm dần</p>
+                        </div>
+                        <select id="ra-popular-limit" class="ra-select" aria-label="Số lượng bài viết hiển thị">
+                            <option value="5" selected>Top 5</option>
+                            <option value="10">Top 10</option>
+                        </select>
+                    </div>
+
+                    <div class="ra-table-wrap">
+                        <table class="ra-table">
+                            <thead>
+                                <tr>
+                                    <th class="ra-col-rank">Rank</th>
+                                    <th>Article Title</th>
+                                    <th class="ra-col-bar">Tỷ trọng</th>
+                                    <th class="ra-col-views">Views</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ra-popular-tbody">
+                                <tr>
+                                    <td colspan="4" class="ra-table-empty">Đang tải dữ liệu...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                {{!-- Reader Insights --}}
+                <section id="ra-insights" class="ra-panel" aria-label="Nhận xét Reader Insights">
+                    <div class="ra-panel-header">
+                        <div>
+                            <h2 class="ra-panel-title">Reader Insights</h2>
+                            <p class="ra-panel-sub">Phân tích tự động từ dữ liệu thực tế</p>
+                        </div>
+                    </div>
+
+                    <div id="ra-insights-list" class="ra-insights-list">
+                        <div class="ra-insight-empty">Đang phân tích dữ liệu...</div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="{{asset "js/analytics-dashboard.js"}}"></script>
